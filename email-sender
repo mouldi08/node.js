@@ -1,0 +1,23 @@
+const nodemailer = require('nodemailer');
+
+const transporter = nodemailer.createTransport({
+  secure: true,
+  host: "smtp.gmail.com",
+  port: 465,
+
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
+  }
+});
+
+const mailOptions = {
+  from: process.env.EMAIL_USER,
+  to: 'myfriend@gmail.com',
+  subject: 'Sending Email using Node.js',
+  text: 'hello'
+};
+
+transporter.sendMail(mailOptions)
+  .then(info => console.log('Email sent:', info.response))
+  .catch(err => console.error('Error:', err));
